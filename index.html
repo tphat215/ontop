@@ -1,9 +1,8 @@
-```html
 <!DOCTYPE html>
 <html lang="vi">
 <head>
 <meta charset="UTF-8">
-<title>Script Hub</title>
+<title>My Script</title>
 
 <style>
 
@@ -12,45 +11,35 @@ background:#0b0b0b;
 color:#00ff9d;
 font-family:Consolas,monospace;
 text-align:center;
-padding:40px;
 }
 
 h1{
-font-size:40px;
-margin-bottom:40px;
+margin-top:40px;
 }
 
 .box{
-background:#111;
-border:1px solid #00ff9d;
-padding:20px;
-border-radius:10px;
 width:80%;
 margin:auto;
-margin-bottom:30px;
+margin-top:30px;
+background:#111;
+padding:20px;
+border-radius:10px;
+border:1px solid #00ff9d;
+text-align:left;
 }
 
-textarea{
-width:100%;
-height:120px;
-background:#000;
-color:#00ff9d;
-border:none;
-outline:none;
-resize:none;
-font-family:Consolas;
-font-size:14px;
-padding:10px;
+pre{
+white-space:pre-wrap;
 }
 
 button{
-margin-top:15px;
-padding:10px 25px;
-font-size:16px;
+margin-top:10px;
+padding:10px 20px;
 background:#00ff9d;
 border:none;
 border-radius:6px;
 cursor:pointer;
+font-weight:bold;
 }
 
 button:hover{
@@ -62,29 +51,23 @@ background:#00cc7a;
 
 <body>
 
-<h1>Red hub</h1>
+<h1>Script red hub</h1>
 
 <div class="box">
 
-<h3>Red VietNam Script</h3>
-
-<textarea id="script1">
+<pre id="code">
 loadstring(game:HttpGet("https://raw.githubusercontent.com/longhihilonghihi-hub/MainV1/refs/heads/main/RedVietNam.Lua"))()
-</textarea>
 
-<br>
 
-<button onclick="copyScript('script1')">Copy Script</button>
+<button onclick="copyScript()">COPY SCRIPT</button>
 
 </div>
 
 <script>
 
-function copyScript(id){
-var copyText = document.getElementById(id);
-copyText.select();
-copyText.setSelectionRange(0,99999);
-navigator.clipboard.writeText(copyText.value);
+function copyScript(){
+let text = document.getElementById("code").innerText;
+navigator.clipboard.writeText(text);
 alert("Đã copy script!");
 }
 
@@ -92,5 +75,4 @@ alert("Đã copy script!");
 
 </body>
 </html>
-```
 
